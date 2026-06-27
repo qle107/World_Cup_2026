@@ -1,0 +1,18 @@
+{
+  "home": "Colombia",
+  "away": "Portugal",
+  "prob": {
+    "home": 43,
+    "draw": 26,
+    "away": 31
+  },
+  "confidence": 49,
+  "predicted_score": "1-1",
+  "btts": 51,
+  "over_2_5": 45,
+  "flagged": false,
+  "stage": "GROUP_STAGE",
+  "kickoff_utc": "2026-06-27T23:30:00Z",
+  "neutral": true,
+  "is_real": true
+}

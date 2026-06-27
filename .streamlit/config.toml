@@ -1,0 +1,69 @@
+# Streamlit native theme — World Cup 2026 Predictor
+# Identity: "Floodlit Duel" — every match is a contest between two sides.
+# Home = electric blue, Away = clay vermilion, Draw = graphite, on cool chalk paper.
+# Display: Bricolage Grotesque · Data/numerals: IBM Plex Mono · Body: Hanken Grotesk.
+
+[theme]
+base = "light"
+primaryColor = "#1D4ED8"            # Home blue — primary actions, focus, selected
+backgroundColor = "#F4F5F7"         # Chalk — cool paper canvas (touchline white)
+secondaryBackgroundColor = "#FFFFFF" # surfaces: sidebar, cards, inputs
+textColor = "#0B1F3A"               # Pitch Ink — floodlit navy
+linkColor = "#1D4ED8"
+borderColor = "#DDE2E8"             # hairline rules
+showWidgetBorder = true
+baseRadius = "medium"
+font = "Hanken Grotesk"
+headingFont = "Bricolage Grotesque"
+codeFont = "IBM Plex Mono"
+
+# --- Display: Bricolage Grotesque (headings, fixture plate) ---
+[[theme.fontFaces]]
+family = "Bricolage Grotesque"
+url = "https://fonts.gstatic.com/s/bricolagegrotesque/v9/3y9U6as8bTXq_nANBjzKo3IeZx8z6up5BeSl5jBNz_19PpbpMXuECpwUxJBOm_OJWiaaD30YfKfjZZoLvfzlyM0.ttf"
+weight = "700"
+style = "normal"
+
+[[theme.fontFaces]]
+family = "Bricolage Grotesque"
+url = "https://fonts.gstatic.com/s/bricolagegrotesque/v9/3y9U6as8bTXq_nANBjzKo3IeZx8z6up5BeSl5jBNz_19PpbpMXuECpwUxJBOm_OJWiaaD30YfKfjZZoLvZvlyM0.ttf"
+weight = "800"
+style = "normal"
+
+# --- Body: Hanken Grotesk ---
+[[theme.fontFaces]]
+family = "Hanken Grotesk"
+url = "https://fonts.gstatic.com/s/hankengrotesk/v12/ieVq2YZDLWuGJpnzaiwFXS9tYvBRzyFLlZg_f_Ncs2Za4Q.ttf"
+weight = "400"
+style = "normal"
+
+[[theme.fontFaces]]
+family = "Hanken Grotesk"
+url = "https://fonts.gstatic.com/s/hankengrotesk/v12/ieVq2YZDLWuGJpnzaiwFXS9tYvBRzyFLlZg_f_NcgWZa4Q.ttf"
+weight = "500"
+style = "normal"
+
+[[theme.fontFaces]]
+family = "Hanken Grotesk"
+url = "https://fonts.gstatic.com/s/hankengrotesk/v12/ieVq2YZDLWuGJpnzaiwFXS9tYvBRzyFLlZg_f_NcbWFa4Q.ttf"
+weight = "600"
+style = "normal"
+
+[[theme.fontFaces]]
+family = "Hanken Grotesk"
+url = "https://fonts.gstatic.com/s/hankengrotesk/v12/ieVq2YZDLWuGJpnzaiwFXS9tYvBRzyFLlZg_f_NcVGFa4Q.ttf"
+weight = "700"
+style = "normal"
+
+# --- Data / numerals: IBM Plex Mono (scoreboard digits) ---
+[[theme.fontFaces]]
+family = "IBM Plex Mono"
+url = "https://fonts.gstatic.com/s/ibmplexmono/v20/-F6qfjptAgt5VM-kVkqdyU8n3twJ8lc.ttf"
+weight = "500"
+style = "normal"
+
+[[theme.fontFaces]]
+family = "IBM Plex Mono"
+url = "https://fonts.gstatic.com/s/ibmplexmono/v20/-F6qfjptAgt5VM-kVkqdyU8n3vAO8lc.ttf"
+weight = "600"
+style = "normal"

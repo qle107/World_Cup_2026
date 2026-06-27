@@ -1,0 +1,106 @@
+# Central configuration for the World Cup prediction core.
+# Every tunable the pipeline reads lives here so runs are reproducible.
+
+project:
+  random_seed: 42
+  models_dir: "models"
+  outputs_dir: "outputs"
+
+data:
+  results_url: "https://raw.githubusercontent.com/martj42/international_results/master/results.csv"
+  goalscorers_url: "https://raw.githubusercontent.com/martj42/international_results/master/goalscorers.csv"
+  shootouts_url: "https://raw.githubusercontent.com/martj42/international_results/master/shootouts.csv"
+  raw_dir: "data/raw"
+  processed_dir: "data/processed"
+  # Earliest match date used for modelling. Older history is kept on disk but
+  # down-weighted out of the training window to reflect the modern game.
+  start_date: "1994-01-01"
+  # Cached raw data older than this is re-downloaded automatically, so a live
+  # tournament's finished matches flow into training on the next run.
+  max_age_hours: 12
+  # Also pull finished matches live from football-data.org and merge them into
+  # training (needs a free API key in the env var under fixtures.api_key_env).
+  use_live_results: true
+
+elo:
+  initial_rating: 1500.0
+  k_factor: 40.0
+  home_advantage: 65.0          # rating points added to the home side
+  # Match-importance multipliers applied to K (World Football Elo style).
+  tournament_weights:
+    "FIFA World Cup": 60
+    "FIFA World Cup qualification": 40
+    "UEFA Euro": 50
+    "UEFA Euro qualification": 35
+    "Copa América": 50
+    "African Cup of Nations": 40
+    "AFC Asian Cup": 40
+    "Confederations Cup": 45
+    "Friendly": 20
+    "default": 30
+
+goal_model:
+  recency_half_life_days: 730    # exponential time-decay weight for fitting
+  max_goals: 8                   # dimension of the scoreline probability matrix
+  fit_rho: true                  # fit the Dixon-Coles low-score correction
+  default_rho: -0.05
+  min_matches_per_team: 8        # teams below this are treated as cold-start
+  ridge_alpha: 0.0001            # lower -> sharper team strengths and higher goals for mismatches
+  friendly_weight: 0.4           # weight of friendlies vs competitive matches (1.0 = equal)
+
+classifier:
+  backend: "xgboost"             # "xgboost" or "histgb" (auto-fallback if xgboost missing)
+  n_estimators: 400
+  max_depth: 4
+  learning_rate: 0.05
+  subsample: 0.9
+  colsample_bytree: 0.9
+  calibrate: true                # isotonic calibration on a holdout
+
+ensemble:
+  weight_goal_model: 0.35
+  weight_classifier: 0.2
+  weight_elo: 0.45               # Elo is the strongest single model in the backtest
+
+uncertainty:
+  low_confidence_threshold: 0.40 # confidence below this raises a warning
+  disagreement_threshold: 0.20   # total-variation distance between models
+  min_recent_matches: 8          # fewer recent matches -> sparse-data warning
+
+backtest:
+  # Train strictly on matches up to train_end, then predict the tournament.
+  tournaments:
+    - name: "2010 World Cup"
+      train_end: "2010-06-10"
+      start: "2010-06-11"
+      end: "2010-07-11"
+    - name: "2014 World Cup"
+      train_end: "2014-06-11"
+      start: "2014-06-12"
+      end: "2014-07-13"
+    - name: "2018 World Cup"
+      train_end: "2018-06-13"
+      start: "2018-06-14"
+      end: "2018-07-15"
+    - name: "2022 World Cup"
+      train_end: "2022-11-19"
+      start: "2022-11-20"
+      end: "2022-12-18"
+
+simulation:
+  n_simulations: 10000
+  groups_file: "config/wc2026_groups.yaml"
+  host_teams: ["United States", "Canada", "Mexico"]
+
+fixtures:
+  # Where upcoming matches come from:
+  #   auto          -> live football-data if a key is set, otherwise the draw (default)
+  #   wc_draw       -> generated from the group draw (already-played games filtered out)
+  #   football-data -> live from football-data.org (free API key required)
+  #   csv           -> a local CSV with columns date,home_team,away_team[,neutral]
+  source: "auto"
+  competition_code: "WC"          # football-data.org competition code
+  api_key_env: "FOOTBALL_DATA_API_KEY"   # env var (loaded from .env if present)
+  api_key: ""                     # optional: paste key here instead of using .env (do not commit)
+  csv_path: "config/upcoming_fixtures.csv"
+  display_timezone: "Europe/Paris"  # kickoff times shown in this timezone

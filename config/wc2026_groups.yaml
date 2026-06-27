@@ -1,0 +1,18 @@
+# 2026 FIFA World Cup group draw (final draw held 5 December 2025).
+# Team names are normalised to the martj42 results dataset spelling
+# (e.g. "United States", not "USA"; "Turkey", not "Turkiye") so the
+# simulator can look each side up directly. Edit freely if the draw,
+# qualifiers, or naming need adjusting.
+groups:
+  A: ["Mexico", "South Africa", "South Korea", "Czech Republic"]
+  B: ["Canada", "Bosnia and Herzegovina", "Qatar", "Switzerland"]
+  C: ["Brazil", "Morocco", "Haiti", "Scotland"]
+  D: ["United States", "Paraguay", "Australia", "Turkey"]
+  E: ["Germany", "Curacao", "Ivory Coast", "Ecuador"]
+  F: ["Netherlands", "Japan", "Sweden", "Tunisia"]
+  G: ["Belgium", "Egypt", "Iran", "New Zealand"]
+  H: ["Spain", "Cape Verde", "Saudi Arabia", "Uruguay"]
+  I: ["France", "Senegal", "Iraq", "Norway"]
+  J: ["Argentina", "Algeria", "Austria", "Jordan"]
+  K: ["Portugal", "DR Congo", "Uzbekistan", "Colombia"]
+  L: ["England", "Croatia", "Ghana", "Panama"]
