@@ -1,0 +1,18 @@
+# Current decimal 1X2 odds for upcoming fixtures. Fill odds_H/odds_D/odds_A.
+# Rows are pre-filled from outputs/upcoming_predictions.csv; delete any you won't bet.
+date,home,away,odds_H,odds_D,odds_A
+2026-06-29T17:00:00Z,Brazil,Japan,1.30,5.50,9.00
+2026-06-29T20:30:00Z,Germany,Paraguay,,,
+2026-06-30T01:00:00Z,Netherlands,Morocco,,,
+2026-06-30T17:00:00Z,Ivory Coast,Norway,,,
+2026-06-30T21:00:00Z,France,Sweden,,,
+2026-07-01T01:00:00Z,Mexico,Ecuador,,,
+2026-07-01T16:00:00Z,England,Congo DR,,,
+2026-07-01T20:00:00Z,Belgium,Senegal,,,
+2026-07-02T00:00:00Z,United States,Bosnia-Herzegovina,,,
+2026-07-02T19:00:00Z,Spain,Austria,,,
+2026-07-02T23:00:00Z,Portugal,Croatia,,,
+2026-07-03T03:00:00Z,Switzerland,Algeria,,,
+2026-07-03T18:00:00Z,Australia,Egypt,,,
+2026-07-03T22:00:00Z,Argentina,Cape Verde Islands,1.20,7.00,13.00
+2026-07-04T01:30:00Z,Colombia,Ghana,,,

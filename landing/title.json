@@ -2,11 +2,11 @@
   "teams": [
     {
       "team": "Argentina",
-      "pct": 21.7
+      "pct": 23.7
     },
     {
       "team": "Spain",
-      "pct": 16.2
+      "pct": 14.7
     },
     {
       "team": "England",
@@ -14,19 +14,19 @@
     },
     {
       "team": "Brazil",
-      "pct": 9.1
+      "pct": 9.0
     },
     {
       "team": "France",
-      "pct": 7.6
+      "pct": 7.3
     },
     {
       "team": "Portugal",
-      "pct": 6.3
+      "pct": 6.2
     },
     {
       "team": "Colombia",
-      "pct": 4.8
+      "pct": 4.7
     }
   ],
   "sims": 10000,

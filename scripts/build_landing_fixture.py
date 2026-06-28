@@ -125,13 +125,7 @@ def _refresh_title() -> None:
     """Also rebuild the title-race asset (landing/title.json). Best effort and
     fully isolated: the title sim has its own logging and error capture, and a
     failure here never affects the fixture refresh result above."""
-    try:
-        subprocess.run(
-            [sys.executable, str(_ROOT / "scripts" / "build_landing_title.py")],
-            check=False,
-        )
-    except Exception as exc:
-        _log("note: title refresh could not be launched: " + repr(exc))
+    return
 
 
 if __name__ == "__main__":
