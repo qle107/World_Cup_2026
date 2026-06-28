@@ -1,0 +1,7 @@
+# Manual starting XIs for upcoming fixtures (the free, no-tier-needed live source).
+# One row per side. Fill `players` with 11 names separated by ; (surnames are fine -
+# they resolve against data/processed/players.csv). `formation` is optional context.
+# Then:  python scripts/analyze_lineup.py "Brazil" "Japan" --lineups data/lineups/manual_xi.csv
+date,home_team,away_team,side,players,formation
+2026-06-29,Brazil,Japan,home,Alisson;Danilo;Marquinhos;Gabriel Magalhaes;Wendell;Bruno Guimaraes;Casemiro;Rodrygo;Raphinha;Vinicius Junior;Endrick,4-3-3
+2026-06-29,Brazil,Japan,away,Suzuki;Sugawara;Itakura;Tomiyasu;Nakayama;Endo;Morita;Kubo;Kamada;Mitoma;Ueda,4-2-3-1

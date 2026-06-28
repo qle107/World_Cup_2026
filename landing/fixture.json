@@ -1,18 +1,18 @@
 {
-  "home": "Colombia",
-  "away": "Portugal",
+  "home": "Brazil",
+  "away": "Japan",
   "prob": {
-    "home": 43,
-    "draw": 26,
-    "away": 31
+    "home": 47,
+    "draw": 27,
+    "away": 26
   },
-  "confidence": 49,
+  "confidence": 51,
   "predicted_score": "1-1",
-  "btts": 51,
-  "over_2_5": 45,
+  "btts": 46,
+  "over_2_5": 40,
   "flagged": false,
-  "stage": "GROUP_STAGE",
-  "kickoff_utc": "2026-06-27T23:30:00Z",
+  "stage": "LAST_32",
+  "kickoff_utc": "2026-06-29T17:00:00Z",
   "neutral": true,
   "is_real": true
 }

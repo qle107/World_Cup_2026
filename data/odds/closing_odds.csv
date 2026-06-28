@@ -1,0 +1,13 @@
+date,home,away,odds_H,odds_D,odds_A
+# Decimal closing 1X2 odds, one row per match. Lines starting with # are ignored.
+# date: YYYY-MM-DD (match day). home/away: team names as they appear in the dataset
+#   (the runner resolves common aliases, but exact dataset names join most reliably).
+# odds_H/odds_D/odds_A: decimal odds for home win / draw / away win.
+# Closing odds (last price before kickoff) are strongly preferred — beating the
+# closing line is the only durable proof of edge. The rows below are illustrative
+# placeholders from the 2022 World Cup; replace odds_* with your real numbers.
+2022-11-24,Argentina,Saudi Arabia,1.27,6.00,11.00
+2022-11-24,Germany,Japan,1.40,5.00,8.50
+2022-11-23,Spain,Costa Rica,1.18,7.50,17.00
+2022-12-09,Netherlands,Argentina,3.10,3.20,2.45
+2022-12-13,Argentina,Croatia,2.05,3.30,3.90

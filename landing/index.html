@@ -8,7 +8,6 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml" />
 
 <!-- Fonts self-hosted from ./fonts (same files the Streamlit app loads). No external CDN. -->
-
 <style>
   /* ============================================================= FONTS */
   @font-face { font-family: 'Bricolage Grotesque'; font-style: normal; font-weight: 700;
@@ -30,39 +29,34 @@
 
   /* ============================================================= TOKENS */
   :root {
-    /* The floodlit night */
-    --ink:        #0B1F3A;   /* pitch ink, the bowl */
-    --ink-floor:  #081729;   /* darkest, the floor of the gradient */
-    --ink-raised: #13294B;   /* raised surfaces on dark */
+    --ink:        #0B1F3A;
+    --ink-floor:  #081729;
+    --ink-raised: #13294B;
     --hairline:   rgba(255,255,255,0.10);
     --hairline-2: rgba(255,255,255,0.16);
 
-    /* The duel, tuned to glow on navy */
-    --home:   #3B82F6;       /* electric blue, brightened for dark */
-    --home-d: #1D4ED8;       /* deeper home blue */
-    --away:   #E0602E;       /* clay vermilion */
-    --draw:   #7C8699;       /* graphite, lifted for dark */
+    --home:   #3B82F6;
+    --home-d: #1D4ED8;
+    --away:   #E0602E;
+    --draw:   #7C8699;
 
-    /* Chalk + light */
     --chalk:  #F4F5F7;
-    --steel:  #9FB0C9;       /* secondary text on navy */
-    --steel-d:#5E6E86;       /* tertiary */
-    --flood:  #CFE0FF;       /* floodlight white-blue */
-
-    --grass:  #2F7D58;       /* confidence / positive, used once */
+    --steel:  #9FB0C9;
+    --steel-d:#5E6E86;
+    --flood:  #CFE0FF;
+    --grass:  #2F7D58;
 
     --display: 'Bricolage Grotesque', system-ui, sans-serif;
     --body:    'Hanken Grotesk', system-ui, sans-serif;
     --mono:    'IBM Plex Mono', ui-monospace, monospace;
 
-    /* Radius scale, mirrors the app: plate / card / control / pill */
     --r-plate: 16px;
     --r-card:  12px;
     --r-ctrl:  8px;
     --r-pill:  999px;
 
-    --bezel: clamp(1.25rem, 5vw, 4rem);     /* page side gutter */
-    --section-y: clamp(5rem, 12vh, 9rem);    /* one section rhythm, never overridden */
+    --bezel: clamp(1.25rem, 5vw, 4rem);
+    --section-y: clamp(5rem, 12vh, 9rem);
     --maxw: 1240px;
   }
 
@@ -70,37 +64,23 @@
   *, *::before, *::after { box-sizing: border-box; }
   html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
   body {
-    margin: 0;
-    background: var(--ink-floor);
-    color: var(--chalk);
-    font-family: var(--body);
-    font-size: 1.0625rem;
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
-    overflow-x: hidden;
+    margin: 0; background: var(--ink-floor); color: var(--chalk);
+    font-family: var(--body); font-size: 1.0625rem; line-height: 1.6;
+    -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; overflow-x: hidden;
   }
   h1, h2, h3 { font-family: var(--display); font-weight: 800; letter-spacing: -0.025em; line-height: 1.02; margin: 0; }
   p { margin: 0; }
   a { color: inherit; text-decoration: none; }
   :focus-visible { outline: 2px solid var(--home); outline-offset: 3px; border-radius: 4px; }
-
   .wrap { max-width: var(--maxw); margin-inline: auto; padding-inline: var(--bezel); }
-
-  /* mono utility label, the "telemetry" voice. Used with restraint. */
-  .tag {
-    font-family: var(--mono); font-weight: 600; font-size: 0.7rem;
-    text-transform: uppercase; letter-spacing: 0.18em; color: var(--steel);
-  }
+  .tag { font-family: var(--mono); font-weight: 600; font-size: 0.7rem; text-transform: uppercase;
+    letter-spacing: 0.18em; color: var(--steel); }
 
   /* ============================================================= NAV */
   .nav {
-    position: sticky; top: 0; z-index: 50;
-    display: flex; align-items: center; gap: 1.5rem;
-    height: 68px;
+    position: sticky; top: 0; z-index: 50; display: flex; align-items: center; gap: 1.5rem; height: 68px;
     background: linear-gradient(to bottom, rgba(8,23,41,0.92), rgba(8,23,41,0.55));
-    backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--hairline);
+    backdrop-filter: blur(10px); border-bottom: 1px solid var(--hairline);
   }
   .nav .wrap { display: flex; align-items: center; gap: 1.5rem; width: 100%; }
   .brand { display: flex; align-items: center; gap: 0.6rem; margin-right: auto; }
@@ -110,85 +90,84 @@
   .nav-links a { color: var(--steel); font-size: 0.92rem; font-weight: 500; transition: color 150ms ease; }
   .nav-links a:hover { color: var(--chalk); }
   .btn {
-    font-family: var(--body); font-weight: 600; font-size: 0.92rem;
-    padding: 0.6rem 1.1rem; border-radius: var(--r-ctrl); cursor: pointer;
-    border: 1px solid transparent; transition: transform 90ms ease, background 160ms ease, box-shadow 160ms ease;
+    font-family: var(--body); font-weight: 600; font-size: 0.92rem; padding: 0.6rem 1.1rem;
+    border-radius: var(--r-ctrl); cursor: pointer; border: 1px solid transparent;
+    transition: transform 90ms ease, background 160ms ease, box-shadow 160ms ease;
     display: inline-flex; align-items: center; gap: 0.5rem;
   }
-  .btn-primary {
-    background: var(--home); color: #fff;
-    box-shadow: 0 8px 24px -10px rgba(59,130,246,0.8), inset 0 1px 0 rgba(255,255,255,0.25);
-  }
+  .btn-primary { background: var(--home); color: #fff;
+    box-shadow: 0 8px 24px -10px rgba(59,130,246,0.8), inset 0 1px 0 rgba(255,255,255,0.25); }
   .btn-primary:hover { background: #2f74ec; box-shadow: 0 12px 30px -10px rgba(59,130,246,0.95), inset 0 1px 0 rgba(255,255,255,0.25); }
   .btn-primary:active { transform: translateY(1px); }
   .btn-ghost { background: transparent; color: var(--chalk); border-color: var(--hairline-2); }
   .btn-ghost:hover { border-color: var(--steel); background: rgba(255,255,255,0.04); }
-  @media (max-width: 720px) { .nav-links a:not(.btn) { display: none; } }
+  @media (max-width: 760px) { .nav-links a:not(.btn) { display: none; } }
 
-  /* ============================================================= HERO */
-  .hero { position: relative; min-height: calc(100dvh - 68px); display: flex; align-items: center; overflow: hidden; }
-  /* floodlight cones + faint pitch markings, drawn in CSS, no images */
+  /* ============================================================= HERO (asymmetric split) */
+  .hero { position: relative; overflow: hidden; min-height: calc(100dvh - 68px); display: flex; align-items: center; }
   .hero::before {
     content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
     background:
-      radial-gradient(58% 50% at 14% -8%, rgba(207,224,255,0.16), transparent 60%),
-      radial-gradient(58% 50% at 86% -8%, rgba(207,224,255,0.13), transparent 60%),
+      radial-gradient(56% 50% at 10% -10%, rgba(207,224,255,0.18), transparent 60%),
+      radial-gradient(56% 52% at 92% -8%, rgba(224,96,46,0.12), transparent 60%),
       linear-gradient(180deg, var(--ink) 0%, var(--ink-floor) 100%);
+    animation: breathe 7s ease-in-out infinite;
   }
+  @keyframes breathe { 0%,100% { opacity: 0.9; } 50% { opacity: 1; } }
   .hero::after {
-    content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: 0.5;
-    /* halfway line + center circle, the pitch underfoot */
-    background:
-      linear-gradient(90deg, transparent calc(50% - 0.5px), var(--hairline) 50%, transparent calc(50% + 0.5px));
+    content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: 0.45;
+    background: linear-gradient(90deg, transparent calc(58% - 0.5px), var(--hairline) 58%, transparent calc(58% + 0.5px));
   }
-  .hero .ring {
-    position: absolute; z-index: 0; left: 50%; top: 50%; translate: -50% -50%;
-    width: min(60vw, 540px); aspect-ratio: 1; border: 1px solid var(--hairline);
-    border-radius: var(--r-pill); pointer-events: none; opacity: 0.55;
-  }
-  .hero .wrap { position: relative; z-index: 1; width: 100%; padding-block: clamp(3rem, 8vh, 6rem); }
+  .hero .ring { position: absolute; z-index: 0; left: 58%; top: 50%; translate: -50% -50%;
+    width: min(48vw, 460px); aspect-ratio: 1; border: 1px solid var(--hairline); border-radius: var(--r-pill);
+    pointer-events: none; opacity: 0.5; }
+  .hero .wrap { position: relative; z-index: 1; width: 100%; display: grid;
+    grid-template-columns: 1.08fr 0.92fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center;
+    padding-block: clamp(2.5rem, 7vh, 5rem); }
+  @media (max-width: 940px) { .hero .wrap { grid-template-columns: 1fr; } .hero .ring { left: 80%; opacity: 0.3; } }
 
-  .hero-eyebrow { display: flex; align-items: center; gap: 0.7rem; margin-bottom: 1.6rem; }
+  .hero-eyebrow { display: flex; align-items: center; gap: 0.7rem; margin-bottom: 1.5rem; }
   .hero-eyebrow .dot { width: 7px; height: 7px; border-radius: var(--r-pill); background: var(--grass);
     box-shadow: 0 0 0 0 rgba(47,125,88,0.6); animation: live 2.4s ease-out infinite; }
   @keyframes live { 0% { box-shadow: 0 0 0 0 rgba(47,125,88,0.5); } 70%,100% { box-shadow: 0 0 0 7px rgba(47,125,88,0); } }
 
-  .hero h1 { font-size: clamp(2.7rem, 7.5vw, 5.75rem); max-width: 14ch; }
+  .hero h1 { font-size: clamp(2.7rem, 7vw, 5.5rem); max-width: 13ch; }
   .hero h1 .accent { color: var(--away); }
-  .hero-sub { color: var(--steel); font-size: clamp(1.02rem, 1.6vw, 1.2rem); max-width: 46ch; margin-top: 1.4rem; }
+  /* kinetic word rise on the headline */
+  .hero h1 .w { display: inline-block; opacity: 0; transform: translateY(0.5em); }
+  .hero h1.in .w { animation: rise 760ms cubic-bezier(0.16,1,0.3,1) forwards; }
+  .hero h1.in .w:nth-child(1){ animation-delay: 60ms; } .hero h1.in .w:nth-child(2){ animation-delay: 130ms; }
+  .hero h1.in .w:nth-child(3){ animation-delay: 200ms; } .hero h1.in .w:nth-child(4){ animation-delay: 270ms; }
+  .hero h1.in .w:nth-child(5){ animation-delay: 340ms; }
+  @keyframes rise { to { opacity: 1; transform: none; } }
+
+  .hero-sub { color: var(--steel); font-size: clamp(1.02rem, 1.55vw, 1.2rem); max-width: 44ch; margin-top: 1.4rem; }
   .hero-cta { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 2.2rem; }
   .hero-cta .btn { font-size: 1rem; padding: 0.8rem 1.4rem; }
 
-  /* ---- the live Fixture Rail: the signature ---- */
+  /* ---- the live Fixture Rail: the signature, now the hero asset ---- */
   .fixture {
-    margin-top: 3rem; padding: 1.4rem 1.5rem 1.6rem;
-    background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+    padding: 1.5rem 1.6rem 1.7rem;
+    background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
     border: 1px solid var(--hairline); border-radius: var(--r-plate);
-    box-shadow: 0 30px 80px -40px rgba(0,0,0,0.8);
-    max-width: 720px;
+    box-shadow: 0 40px 90px -45px rgba(0,0,0,0.85);
   }
-  .fixture-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.1rem; }
+  .fixture-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.2rem; }
   .fixture-top .conf { font-family: var(--mono); font-size: 0.72rem; color: var(--steel);
     border: 1px solid var(--hairline-2); border-radius: var(--r-pill); padding: 3px 10px; }
   .fixture-top .conf b { color: var(--grass); }
   .matchup { display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: 1rem; margin-bottom: 1rem; }
-  .side { font-family: var(--display); font-weight: 700; font-size: clamp(1.15rem, 2.4vw, 1.7rem); line-height: 1.05; }
-  .side.home { text-align: left; }
-  .side.away { text-align: right; }
+  .side { font-family: var(--display); font-weight: 700; font-size: clamp(1.15rem, 2.2vw, 1.65rem); line-height: 1.05; }
+  .side.home { text-align: left; } .side.away { text-align: right; }
   .side small { display: block; font-family: var(--mono); font-weight: 500; font-size: 0.62rem;
     letter-spacing: 0.16em; color: var(--steel-d); margin-top: 4px; }
   .side .name { display: block; }
-  .side.home small { color: var(--home); }
-  .side.away small { color: var(--away); }
-  .splits { font-family: var(--mono); font-weight: 600; font-size: clamp(1.4rem, 3vw, 2.1rem);
+  .side.home small { color: var(--home); } .side.away small { color: var(--away); }
+  .splits { font-family: var(--mono); font-weight: 600; font-size: clamp(1.4rem, 2.8vw, 2rem);
     white-space: nowrap; letter-spacing: -0.01em; }
-  .splits .h { color: var(--home); }
-  .splits .a { color: var(--away); }
-  .splits .d { color: var(--chalk); }
+  .splits .h { color: var(--home); } .splits .a { color: var(--away); } .splits .d { color: var(--chalk); }
   .splits .sep { color: var(--steel-d); padding: 0 0.18em; }
-
-  .rail { display: flex; gap: 3px; height: 16px; border-radius: var(--r-pill); overflow: hidden;
-    background: rgba(255,255,255,0.04); }
+  .rail { display: flex; gap: 3px; height: 16px; border-radius: var(--r-pill); overflow: hidden; background: rgba(255,255,255,0.04); }
   .rail > span { display: block; height: 100%; width: 0; transition: width 1100ms cubic-bezier(0.16,1,0.3,1); }
   .rail .h { background: linear-gradient(180deg, var(--home), var(--home-d)); box-shadow: 0 0 18px -2px rgba(59,130,246,0.7); }
   .rail .d { background: var(--draw); }
@@ -204,7 +183,7 @@
   .railstrip span { display: block; flex: 1; }
   .railstrip .h { background: var(--home); } .railstrip .d { background: var(--draw); } .railstrip .a { background: var(--away); }
 
-  /* ============================================================= SECTIONS (paper-on-night) */
+  /* ============================================================= SECTIONS */
   section { position: relative; }
   .panel { background: var(--ink); }
   .sec { padding-block: var(--section-y); }
@@ -212,7 +191,7 @@
   .sec-head h2 { font-size: clamp(1.9rem, 4.2vw, 3rem); }
   .sec-head p { color: var(--steel); margin-top: 1rem; font-size: 1.1rem; max-width: 52ch; }
 
-  /* ---- "What the model reads" : scoreboard grid, deliberately not 3 equal cards ---- */
+  /* ---- Markets: scoreboard grid, not 3 equal cards ---- */
   .markets { display: grid; grid-template-columns: repeat(12, 1fr); gap: 14px; }
   .market { border: 1px solid var(--hairline); border-radius: var(--r-card); padding: 1.4rem 1.4rem 1.5rem;
     background: linear-gradient(180deg, rgba(255,255,255,0.035), transparent); transition: border-color 160ms ease, transform 160ms ease; }
@@ -221,27 +200,49 @@
   .market .v { font-family: var(--mono); font-weight: 600; font-size: clamp(1.7rem, 3.4vw, 2.6rem); margin: 0.5rem 0 0.2rem;
     letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
   .market .d { color: var(--steel); font-size: 0.95rem; }
-  .market.feature { grid-column: span 6; }
-  .market.feature .v { color: var(--home); }
+  .market.feature { grid-column: span 6; position: relative; overflow: hidden; }
+  .market.feature::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+    background: radial-gradient(80% 120% at 0% 0%, rgba(59,130,246,0.10), transparent 55%); }
+  .market.feature .v { color: var(--home); position: relative; }
   .market.wide { grid-column: span 6; }
   .market.third { grid-column: span 4; }
   .market.third .v.away { color: var(--away); }
   @media (max-width: 860px) { .market.feature, .market.wide, .market.third { grid-column: span 12; } }
 
-  /* ---- "How it reads a match" : numbered pipeline (a real sequence) ---- */
-  .pipe { display: grid; gap: 0; }
+  /* ---- Title race: the rail motif applied to trophy odds (new) ---- */
+  .title-grid { display: grid; gap: 0.95rem; max-width: 760px; }
+  .trow { display: grid; grid-template-columns: 2.4rem 8.5rem 1fr auto; align-items: center; gap: 1rem; }
+  .trow .rank { font-family: var(--mono); font-weight: 600; font-size: 0.82rem; color: var(--steel-d); font-variant-numeric: tabular-nums; }
+  .trow .team { font-family: var(--display); font-weight: 700; font-size: 1.05rem; }
+  .trow .meter { height: 10px; border-radius: var(--r-pill); overflow: hidden; }
+  .trow .meter > span { display: block; height: 100%; width: 0; border-radius: var(--r-pill);
+    background: linear-gradient(90deg, var(--home-d), var(--home)); box-shadow: 0 0 16px -3px rgba(59,130,246,0.6);
+    transition: width 1100ms cubic-bezier(0.16,1,0.3,1); }
+  .trow .pct { font-family: var(--mono); font-weight: 600; font-size: 0.9rem; color: var(--chalk);
+    font-variant-numeric: tabular-nums; min-width: 4ch; text-align: right; }
+  .trow.alt .meter > span { background: linear-gradient(90deg, #b8541f, var(--away)); box-shadow: 0 0 16px -3px rgba(224,96,46,0.55); }
+  @media (max-width: 620px) { .trow { grid-template-columns: 1.8rem 1fr auto; }
+    .trow .meter { grid-column: 1 / -1; order: 3; } }
+
+  /* ---- Pipeline: a line that draws on reveal ---- */
+  .pipe { position: relative; display: grid; gap: 0; padding-left: 0; }
+  .pipe::before { content: ""; position: absolute; left: 43px; top: 0; bottom: 0; width: 2px;
+    background: linear-gradient(180deg, var(--home), rgba(59,130,246,0.15));
+    transform: scaleY(0); transform-origin: top; transition: transform 1400ms cubic-bezier(0.16,1,0.3,1); }
+  .pipe.in::before { transform: scaleY(1); }
+  @media (max-width: 620px) { .pipe::before { display: none; } }
   .step { display: grid; grid-template-columns: 88px 1fr; gap: 1.5rem; align-items: start;
-    padding: 1.6rem 0; border-top: 1px solid var(--hairline); }
+    padding: 1.6rem 0; border-top: 1px solid var(--hairline); position: relative; }
   .step:last-child { border-bottom: 1px solid var(--hairline); }
   .step .no { font-family: var(--mono); font-weight: 600; font-size: 1.05rem; color: var(--home);
-    padding-top: 0.15rem; font-variant-numeric: tabular-nums; }
+    padding-top: 0.15rem; font-variant-numeric: tabular-nums; position: relative; z-index: 1; }
   .step h3 { font-size: 1.3rem; }
   .step p { color: var(--steel); margin-top: 0.45rem; max-width: 60ch; }
   .step .meta { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase;
     color: var(--steel-d); margin-top: 0.6rem; }
   @media (max-width: 620px) { .step { grid-template-columns: 1fr; gap: 0.5rem; } .step .no { padding-top: 0; } }
 
-  /* ---- Nations marquee : the 48-team field, one marquee only ---- */
+  /* ---- Field marquee: the 48-team field, one marquee only ---- */
   .field { padding-block: clamp(3.5rem, 7vw, 5rem); border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline); }
   .field .lead { text-align: center; margin-bottom: 2rem; }
   .field .lead h2 { font-size: clamp(1.6rem, 3.6vw, 2.4rem); }
@@ -254,7 +255,6 @@
   .code { font-family: var(--mono); font-weight: 600; font-size: 1.05rem; color: var(--steel);
     padding: 0.4rem 1.15rem; letter-spacing: 0.06em; white-space: nowrap; transition: color 140ms ease; }
   .code:hover { color: var(--chalk); }
-  .code::after { content: ""; }
 
   /* ---- Final CTA ---- */
   .closer { text-align: center; padding-block: clamp(6rem, 14vh, 10rem); position: relative; overflow: hidden; }
@@ -276,22 +276,19 @@
   .reveal.in { opacity: 1; transform: none; }
   .reveal.d1 { transition-delay: 80ms; } .reveal.d2 { transition-delay: 160ms; } .reveal.d3 { transition-delay: 240ms; }
 
-  /* phone: tighten the fixture row so two nation names + the split never collide,
-     and let the primary actions go full-width the way buttons should on mobile. */
   @media (max-width: 480px) {
-    .matchup { gap: 0.5rem; }
-    .side { font-size: 1.05rem; }
-    .side small { font-size: 0.56rem; }
+    .matchup { gap: 0.5rem; } .side { font-size: 1.05rem; } .side small { font-size: 0.56rem; }
     .splits { font-size: 1.3rem; }
     .hero-cta { flex-direction: column; align-items: stretch; }
     .hero-cta .btn { width: 100%; justify-content: center; }
     .closer .hero-cta { align-items: stretch; }
   }
-
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto; }
     .reveal { opacity: 1; transform: none; }
-    .rail > span { transition: none; }
+    .rail > span, .trow .meter > span { transition: none; }
+    .hero h1 .w { opacity: 1; transform: none; }
+    .pipe::before { transform: scaleY(1); }
   }
 </style>
 </head>
@@ -309,8 +306,10 @@
       <b>Floodlit&nbsp;Duel</b>
     </a>
     <div class="nav-links">
-      <a href="#field">The field</a>
+      <a href="#read">The read</a>
       <a href="#model">The model</a>
+      <a href="#title">Title race</a>
+      <a href="lineups.html">Lineups</a>
       <a href="http://localhost:8501" class="btn btn-primary">Run a forecast</a>
     </div>
   </div>
@@ -320,19 +319,20 @@
 <header class="hero" id="top">
   <div class="ring" aria-hidden="true"></div>
   <div class="wrap">
-    <div class="hero-eyebrow reveal">
-      <span class="dot" aria-hidden="true"></span>
-      <span class="tag">Floodlit Duel · World Cup 2026</span>
-    </div>
-
-    <h1 class="reveal d1">Every match is a <span class="accent">duel</span>.</h1>
-    <p class="hero-sub reveal d2">
-      A probabilistic model reads all 104 games of the tournament as one contest:
-      home, draw, away. It tells you the split, the likely score, and how much to trust the call.
-    </p>
-    <div class="hero-cta reveal d2">
-      <a href="http://localhost:8501" class="btn btn-primary">Run a forecast</a>
-      <a href="#model" class="btn btn-ghost">See how it reads a match</a>
+    <div class="hero-copy">
+      <div class="hero-eyebrow reveal">
+        <span class="dot" aria-hidden="true"></span>
+        <span class="tag">Floodlit Duel · World Cup 2026</span>
+      </div>
+      <h1 id="hero-title"><span class="w">Every</span> <span class="w">match</span> <span class="w">is</span> <span class="w">a</span> <span class="w accent">duel.</span></h1>
+      <p class="hero-sub reveal d2">
+        A probabilistic model reads all 104 games as one contest: home, draw, away,
+        with the confidence attached.
+      </p>
+      <div class="hero-cta reveal d2">
+        <a href="http://localhost:8501" class="btn btn-primary">Run a forecast</a>
+        <a href="#model" class="btn btn-ghost">See how it reads a match</a>
+      </div>
     </div>
 
     <!-- The live Fixture Rail -->
@@ -360,6 +360,30 @@
 </header>
 
 <div class="railstrip" aria-hidden="true"><span class="h"></span><span class="d"></span><span class="a"></span></div>
+
+<!-- Current fixture, baked in by scripts/build_landing_fixture.py so the rail shows
+     the real next match even when the page is opened from file:// (where fetch() is
+     blocked). When served over HTTP, fixture.json is fetched and overrides this. -->
+<script type="application/json" id="fixture-data">
+{
+  "home": "Brazil",
+  "away": "Japan",
+  "prob": {
+    "home": 47,
+    "draw": 27,
+    "away": 26
+  },
+  "confidence": 51,
+  "predicted_score": "1-1",
+  "btts": 46,
+  "over_2_5": 40,
+  "flagged": false,
+  "stage": "LAST_32",
+  "kickoff_utc": "2026-06-29T17:00:00Z",
+  "neutral": true,
+  "is_real": true
+}
+</script>
 
 <!-- ============================================================ MARKETS -->
 <section class="panel sec" id="read">
@@ -403,7 +427,7 @@
       <h2>How it reads a match.</h2>
       <p>Five stages turn a century of results into one honest forecast. This order is the pipeline, not decoration.</p>
     </div>
-    <div class="pipe">
+    <div class="pipe" id="pipe">
       <div class="step reveal">
         <span class="no">01</span>
         <div>
@@ -448,8 +472,20 @@
   </div>
 </section>
 
+<!-- ============================================================ TITLE RACE -->
+<section class="panel sec" id="title">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>Who lifts the trophy.</h2>
+      <p>Those match forecasts, simulated ten thousand times across the bracket, settle into one number per nation. The same rail, now reading a whole tournament.</p>
+    </div>
+    <div class="title-grid reveal d1" id="title-grid"></div>
+    <p class="fixture-note reveal d2" id="title-note" style="margin-top:1.6rem">Illustrative title odds · refreshed as results land</p>
+  </div>
+</section>
+
 <!-- ============================================================ FIELD MARQUEE -->
-<section class="field panel" id="field">
+<section class="field" id="field" style="background:var(--ink-floor)">
   <div class="lead reveal">
     <span class="tag">48 nations · 104 matches</span>
     <h2 style="margin-top:0.8rem">The whole field, modelled.</h2>
@@ -467,7 +503,7 @@
     <p class="reveal d1">Open the predictor, choose a fixture, and watch the rail settle. Every forecast comes with its confidence attached.</p>
     <div class="hero-cta reveal d2">
       <a href="http://localhost:8501" class="btn btn-primary">Run a forecast</a>
-      <a href="#model" class="btn btn-ghost">Back to the model</a>
+      <a href="lineups.html" class="btn btn-ghost">Read a lineup</a>
     </div>
   </div>
 </section>
@@ -488,6 +524,8 @@
 </footer>
 
 <script>
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
   // ---- 48-nation field (illustrative FIFA codes) -------------------------
   const NATIONS = ["BRA","ARG","FRA","ENG","ESP","GER","POR","NED","BEL","ITA",
     "CRO","URU","USA","MEX","CAN","JPN","KOR","AUS","SEN","MAR","NGA","CIV",
@@ -497,10 +535,48 @@
   const track = document.getElementById('track');
   if (track) {
     const make = () => NATIONS.map(c => `<span class="code">${c}</span>`).join('');
-    track.innerHTML = make() + make(); // duplicate for seamless -50% loop
+    track.innerHTML = make() + make();
   }
 
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // ---- title-race rows: illustrative fallback, replaced by real sim output -
+  // build_landing_title.py writes landing/title.json from the Monte Carlo
+  // tournament sim; loadTitle() below swaps these for the real top contenders.
+  const TITLE_FALLBACK = [
+    ['Brazil', 18.4], ['France', 15.1], ['Argentina', 12.7], ['England', 11.2],
+    ['Spain', 9.6], ['Germany', 7.3], ['Portugal', 6.1],
+  ];
+  const tg = document.getElementById('title-grid');
+  function renderTitle(rows) {
+    if (!tg || !rows.length) return;
+    const max = rows[0][1] || 1;
+    tg.innerHTML = rows.map(([team, pct], i) => {
+      const w = Math.max(4, Math.round(pct / max * 100));
+      const alt = i % 2 === 1 ? ' alt' : '';
+      const rank = String(i + 1).padStart(2, '0');
+      return `<div class="trow${alt}">
+        <span class="rank">${rank}</span>
+        <span class="team">${team}</span>
+        <span class="meter"><span data-w="${w}"></span></span>
+        <span class="pct">${pct.toFixed(1)}%</span>
+      </div>`;
+    }).join('');
+  }
+  renderTitle(TITLE_FALLBACK);
+
+  // pull real championship odds; keep the fallback if the file is missing
+  async function loadTitle() {
+    try {
+      const r = await fetch('title.json', { cache: 'no-store' });
+      if (!r.ok) return;
+      const d = await r.json();
+      if (d && d.is_real && Array.isArray(d.teams) && d.teams.length) {
+        renderTitle(d.teams.map(t => [t.team, t.pct]));
+        const note = document.getElementById('title-note');
+        if (note) note.textContent =
+          'Title odds from ' + Number(d.sims).toLocaleString() + ' Monte Carlo runs · refreshed as results land';
+      }
+    } catch (e) { /* keep the baked-in fallback */ }
+  }
 
   // ---- count-up for any [data-count] -------------------------------------
   function countUp(el) {
@@ -515,15 +591,14 @@
     })(performance.now());
   }
 
-  // ---- fire the hero when it is ready ------------------------------------
-  function igniteFixture() {
-    document.querySelectorAll('#rail > span').forEach(s => { s.style.width = s.dataset.w + '%'; });
-    document.querySelectorAll('#fixture [data-count]').forEach(countUp);
+  // ---- fill any rails / meters and run count-ups inside a scope -----------
+  function fill(scope) {
+    scope.querySelectorAll('[data-w]').forEach(s => { s.style.width = s.dataset.w + '%'; });
+    scope.querySelectorAll('[data-count]').forEach(countUp);
   }
+  function igniteFixture() { fill(document.getElementById('fixture')); }
 
   // ---- real fixture: the most upcoming WC2026 match ----------------------
-  // Generated by scripts/build_landing_fixture.py into fixture.json. If it is
-  // missing or unreachable (e.g. opened via file://), the baked-in fallback stands.
   function prettyStage(s) {
     if (!s) return '';
     return s.replace(/_/g, ' ').toLowerCase().replace(/^./, c => c.toUpperCase());
@@ -532,15 +607,13 @@
     try {
       const d = new Date(iso);
       if (isNaN(d)) return '';
-      return d.toLocaleString(undefined, { weekday: 'short', day: 'numeric', month: 'short',
-        hour: '2-digit', minute: '2-digit' });
+      return d.toLocaleString(undefined, { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
     } catch (e) { return ''; }
   }
   function setText(id, v) { const el = document.getElementById(id); if (el) el.textContent = v; }
 
   function applyFixture(d) {
     const H = d.prob.home, D = d.prob.draw, A = d.prob.away;
-    // hero card
     setText('f-home-name', d.home);
     setText('f-away-name', d.away);
     setText('f-legend-home', d.home + ' win');
@@ -556,9 +629,7 @@
     const venue = d.neutral ? 'neutral venue' : d.home + ' at home';
     const stage = prettyStage(d.stage);
     setText('f-note', [stage, kick ? 'kicks off ' + kick : null, venue].filter(Boolean).join(' · '));
-    document.getElementById('fixture').setAttribute('aria-label',
-      'Forecast: ' + d.home + ' versus ' + d.away);
-    // markets section, same match read every way
+    document.getElementById('fixture').setAttribute('aria-label', 'Forecast: ' + d.home + ' versus ' + d.away);
     setText('m-context', 'Shown here: ' + d.home + ' vs ' + d.away + '.');
     setText('m-split', H + ' · ' + D + ' · ' + A);
     setText('m-score', d.predicted_score);
@@ -574,25 +645,51 @@
     }
   }
 
+  function readInlineFixture() {
+    const el = document.getElementById('fixture-data');
+    if (!el) return null;
+    try {
+      const d = JSON.parse(el.textContent);
+      return (d && d.is_real && d.prob) ? d : null;
+    } catch (e) { return null; }
+  }
+
   async function loadFixture() {
+    // Inline data (baked in at build time) makes the rail show the real fixture
+    // even from file://, where fetch() is blocked. Apply it first.
+    const inline = readInlineFixture();
+    if (inline) applyFixture(inline);
+    // When served over HTTP, fixture.json is the freshest source; let it override.
     try {
       const r = await fetch('fixture.json', { cache: 'no-store' });
       if (!r.ok) return;
       const d = await r.json();
       if (d && d.is_real && d.prob) applyFixture(d);
-    } catch (e) { /* keep the baked-in fallback */ }
+    } catch (e) { /* keep the inline / baked-in fallback */ }
   }
 
-  // ---- scroll reveal ------------------------------------------------------
+  // ---- scroll reveal: reveal blocks, fill their rails, draw the pipeline --
   const io = new IntersectionObserver((entries, obs) => {
-    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); } });
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); fill(e.target); obs.unobserve(e.target); }
+    });
   }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
-  // page-load sequence: pull the real fixture first (so the rail fills to real
-  // numbers, no flash of the fallback), reveal the hero, then ignite a beat later.
+  // pipeline line draws when the pipe enters
+  const pipe = document.getElementById('pipe');
+  if (pipe) {
+    const pio = new IntersectionObserver((entries, obs) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); } });
+    }, { threshold: 0.2 });
+    pio.observe(pipe);
+  }
+
+  // page-load sequence: real fixture first, then ignite the hero
   window.addEventListener('load', async () => {
     await loadFixture();
+    loadTitle();  // below the fold; fills before the user scrolls to it
+    document.getElementById('hero-title').classList.add('in');
     document.querySelectorAll('.hero .reveal').forEach(el => el.classList.add('in'));
     setTimeout(igniteFixture, reduce ? 0 : 500);
   });

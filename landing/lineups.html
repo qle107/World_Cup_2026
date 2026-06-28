@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The eleven move the duel · Floodlit Duel</title>
+<meta name="description" content="How the starting eleven shift a Floodlit Duel forecast: the lineup-aware model adjusts the home, draw and away split and scores each player's contribution." />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+
+<!-- Same self-hosted fonts and tokens as index.html. One brand, one language. -->
+<style>
+  /* ============================================================= FONTS */
+  @font-face { font-family: 'Bricolage Grotesque'; font-style: normal; font-weight: 700;
+    font-display: swap; src: url('fonts/BricolageGrotesque-700.ttf') format('truetype'); }
+  @font-face { font-family: 'Bricolage Grotesque'; font-style: normal; font-weight: 800;
+    font-display: swap; src: url('fonts/BricolageGrotesque-800.ttf') format('truetype'); }
+  @font-face { font-family: 'Hanken Grotesk'; font-style: normal; font-weight: 400;
+    font-display: swap; src: url('fonts/HankenGrotesk-400.ttf') format('truetype'); }
+  @font-face { font-family: 'Hanken Grotesk'; font-style: normal; font-weight: 500;
+    font-display: swap; src: url('fonts/HankenGrotesk-500.ttf') format('truetype'); }
+  @font-face { font-family: 'Hanken Grotesk'; font-style: normal; font-weight: 600;
+    font-display: swap; src: url('fonts/HankenGrotesk-600.ttf') format('truetype'); }
+  @font-face { font-family: 'Hanken Grotesk'; font-style: normal; font-weight: 700;
+    font-display: swap; src: url('fonts/HankenGrotesk-700.ttf') format('truetype'); }
+  @font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 500;
+    font-display: swap; src: url('fonts/IBMPlexMono-500.ttf') format('truetype'); }
+  @font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 600;
+    font-display: swap; src: url('fonts/IBMPlexMono-600.ttf') format('truetype'); }
+
+  /* ============================================================= TOKENS (mirror index.html) */
+  :root {
+    --ink:        #0B1F3A;
+    --ink-floor:  #081729;
+    --ink-raised: #13294B;
+    --hairline:   rgba(255,255,255,0.10);
+    --hairline-2: rgba(255,255,255,0.16);
+
+    --home:   #3B82F6;
+    --home-d: #1D4ED8;
+    --away:   #E0602E;
+    --draw:   #7C8699;
+
+    --chalk:  #F4F5F7;
+    --steel:  #9FB0C9;
+    --steel-d:#5E6E86;
+    --flood:  #CFE0FF;
+    --grass:  #2F7D58;
+
+    --display: 'Bricolage Grotesque', system-ui, sans-serif;
+    --body:    'Hanken Grotesk', system-ui, sans-serif;
+    --mono:    'IBM Plex Mono', ui-monospace, monospace;
+
+    --r-plate: 16px;
+    --r-card:  12px;
+    --r-ctrl:  8px;
+    --r-pill:  999px;
+
+    --bezel: clamp(1.25rem, 5vw, 4rem);
+    --section-y: clamp(5rem, 12vh, 9rem);
+    --maxw: 1240px;
+  }
+
+  /* ============================================================= RESET */
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--ink-floor); color: var(--chalk);
+    font-family: var(--body); font-size: 1.0625rem; line-height: 1.6;
+    -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; overflow-x: hidden;
+  }
+  h1, h2, h3 { font-family: var(--display); font-weight: 800; letter-spacing: -0.025em; line-height: 1.04; margin: 0; }
+  p { margin: 0; }
+  a { color: inherit; text-decoration: none; }
+  :focus-visible { outline: 2px solid var(--home); outline-offset: 3px; border-radius: 4px; }
+  .wrap { max-width: var(--maxw); margin-inline: auto; padding-inline: var(--bezel); }
+  .tag { font-family: var(--mono); font-weight: 600; font-size: 0.7rem; text-transform: uppercase;
+    letter-spacing: 0.18em; color: var(--steel); }
+
+  /* ============================================================= NAV */
+  .nav {
+    position: sticky; top: 0; z-index: 50; display: flex; align-items: center; gap: 1.5rem; height: 68px;
+    background: linear-gradient(to bottom, rgba(8,23,41,0.92), rgba(8,23,41,0.55));
+    backdrop-filter: blur(10px); border-bottom: 1px solid var(--hairline);
+  }
+  .nav .wrap { display: flex; align-items: center; gap: 1.5rem; width: 100%; }
+  .brand { display: flex; align-items: center; gap: 0.6rem; margin-right: auto; }
+  .brand b { font-family: var(--display); font-weight: 800; font-size: 1.05rem; letter-spacing: -0.02em; }
+  .nav-links { display: flex; align-items: center; gap: 1.75rem; }
+  .nav-links a { color: var(--steel); font-size: 0.92rem; font-weight: 500; transition: color 150ms ease; }
+  .nav-links a:hover { color: var(--chalk); }
+  .btn {
+    font-family: var(--body); font-weight: 600; font-size: 0.92rem; padding: 0.6rem 1.1rem;
+    border-radius: var(--r-ctrl); cursor: pointer; border: 1px solid transparent;
+    transition: transform 90ms ease, background 160ms ease, box-shadow 160ms ease;
+    display: inline-flex; align-items: center; gap: 0.5rem;
+  }
+  .btn-primary { background: var(--home); color: #fff;
+    box-shadow: 0 8px 24px -10px rgba(59,130,246,0.8), inset 0 1px 0 rgba(255,255,255,0.25); }
+  .btn-primary:hover { background: #2f74ec; box-shadow: 0 12px 30px -10px rgba(59,130,246,0.95), inset 0 1px 0 rgba(255,255,255,0.25); }
+  .btn-primary:active { transform: translateY(1px); }
+  .btn-ghost { background: transparent; color: var(--chalk); border-color: var(--hairline-2); }
+  .btn-ghost:hover { border-color: var(--steel); background: rgba(255,255,255,0.04); }
+  @media (max-width: 720px) { .nav-links a:not(.btn) { display: none; } }
+
+  /* ============================================================= HERO (split: copy + comparison plate) */
+  .hero { position: relative; overflow: hidden; padding-block: clamp(3rem, 8vh, 5.5rem) var(--section-y); }
+  .hero::before {
+    content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+    background:
+      radial-gradient(54% 48% at 12% -8%, rgba(207,224,255,0.15), transparent 60%),
+      radial-gradient(54% 48% at 88% -6%, rgba(224,96,46,0.10), transparent 60%),
+      linear-gradient(180deg, var(--ink) 0%, var(--ink-floor) 100%);
+  }
+  .hero .wrap { position: relative; z-index: 1; display: grid; grid-template-columns: 1.05fr 1fr;
+    gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+  .hero-copy { max-width: 34rem; }
+  .hero-eyebrow { display: flex; align-items: center; gap: 0.7rem; margin-bottom: 1.5rem; }
+  .hero-eyebrow .dot { width: 7px; height: 7px; border-radius: var(--r-pill); background: var(--home); }
+  .hero h1 { font-size: clamp(2.4rem, 5.4vw, 4rem); }
+  .hero h1 .accent { color: var(--away); }
+  .hero-sub { color: var(--steel); font-size: clamp(1.02rem, 1.5vw, 1.18rem); max-width: 42ch; margin-top: 1.3rem; }
+  .hero-cta { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 2rem; }
+  .hero-cta .btn { font-size: 1rem; padding: 0.8rem 1.4rem; }
+  @media (max-width: 940px) { .hero .wrap { grid-template-columns: 1fr; } .hero-copy { max-width: 46ch; } }
+
+  /* ---- the comparison plate: base rail vs lineup rail ---- */
+  .plate {
+    background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+    border: 1px solid var(--hairline); border-radius: var(--r-plate);
+    box-shadow: 0 30px 80px -40px rgba(0,0,0,0.85); padding: 1.5rem 1.6rem 1.7rem;
+  }
+  .plate-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 1.2rem; }
+  .plate-top .who { font-family: var(--display); font-weight: 700; font-size: 1.15rem; }
+  .plate-top .who .vs { color: var(--steel-d); font-weight: 500; padding: 0 0.35em; }
+  .railrow { margin-bottom: 1.35rem; }
+  .railrow:last-of-type { margin-bottom: 0; }
+  .railrow .lab { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.55rem; }
+  .railrow .lab .name { font-family: var(--mono); font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.16em; color: var(--steel); }
+  .railrow .lab .split { font-family: var(--mono); font-weight: 600; font-size: 0.82rem; letter-spacing: -0.01em; }
+  .railrow .lab .split .h { color: var(--home); } .railrow .lab .split .a { color: var(--away); }
+  .railrow .lab .split .sep { color: var(--steel-d); padding: 0 0.25em; }
+  .rail { display: flex; gap: 3px; height: 16px; border-radius: var(--r-pill); overflow: hidden; background: rgba(255,255,255,0.04); }
+  .rail > span { display: block; height: 100%; width: 0; transition: width 1100ms cubic-bezier(0.16,1,0.3,1); }
+  .rail .h { background: linear-gradient(180deg, var(--home), var(--home-d)); box-shadow: 0 0 18px -2px rgba(59,130,246,0.7); }
+  .rail .d { background: var(--draw); }
+  .rail .a { background: linear-gradient(180deg, #f0743f, var(--away)); box-shadow: 0 0 18px -2px rgba(224,96,46,0.6); }
+  .railrow.base .rail > span { opacity: 0.5; }
+  .delta { margin-top: 1.3rem; display: flex; align-items: center; gap: 0.6rem; font-family: var(--mono);
+    font-size: 0.72rem; letter-spacing: 0.04em; color: var(--steel); }
+  .delta b { color: var(--home); font-size: 0.92rem; }
+  .delta .pill { border: 1px solid var(--hairline-2); border-radius: var(--r-pill); padding: 3px 9px; }
+
+  /* ============================================================= RAIL DIVIDER */
+  .railstrip { display: flex; height: 4px; }
+  .railstrip span { display: block; flex: 1; }
+  .railstrip .h { background: var(--home); } .railstrip .d { background: var(--draw); } .railstrip .a { background: var(--away); }
+
+  /* ============================================================= SECTIONS */
+  section { position: relative; }
+  .panel { background: var(--ink); }
+  .sec { padding-block: var(--section-y); }
+  .sec-head { max-width: 60ch; margin-bottom: clamp(2.5rem, 5vw, 3.5rem); }
+  .sec-head h2 { font-size: clamp(1.9rem, 4.2vw, 3rem); }
+  .sec-head p { color: var(--steel); margin-top: 1rem; font-size: 1.1rem; max-width: 54ch; }
+
+  /* ---- Player contribution: two elevens, diverging bars (the data IS the visual) ---- */
+  .elevens { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.5rem, 4vw, 3.5rem); }
+  @media (max-width: 760px) { .elevens { grid-template-columns: 1fr; gap: 2.5rem; } }
+  .xi-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 1.1rem;
+    padding-bottom: 0.8rem; border-bottom: 1px solid var(--hairline); }
+  .xi-head .team { font-family: var(--display); font-weight: 700; font-size: 1.25rem; }
+  .xi-head .team.home { color: var(--home); } .xi-head .team.away { color: var(--away); }
+  .xi-head .form { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.12em; color: var(--steel-d); }
+  .prow { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0.8rem 1rem; padding: 0.5rem 0; }
+  .prow .pl { font-size: 0.98rem; }
+  .prow .val { font-family: var(--mono); font-weight: 600; font-size: 0.82rem; font-variant-numeric: tabular-nums;
+    color: var(--steel); text-align: right; min-width: 4.5ch; }
+  .prow .bar { grid-column: 1 / -1; height: 5px; border-radius: var(--r-pill); width: 0;
+    transition: width 900ms cubic-bezier(0.16,1,0.3,1); }
+  .prow.home .bar { background: linear-gradient(90deg, var(--home-d), var(--home)); }
+  .prow.away .bar { background: linear-gradient(90deg, var(--away), #f0743f); }
+  .prow .bar.dim { background: var(--steel-d); opacity: 0.55; }
+  .xi-foot { margin-top: 1rem; font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--steel-d); }
+
+  /* ---- How it reads the XI: numbered pipeline ---- */
+  .pipe { display: grid; gap: 0; }
+  .step { display: grid; grid-template-columns: 88px 1fr; gap: 1.5rem; align-items: start;
+    padding: 1.6rem 0; border-top: 1px solid var(--hairline); }
+  .step:last-child { border-bottom: 1px solid var(--hairline); }
+  .step .no { font-family: var(--mono); font-weight: 600; font-size: 1.05rem; color: var(--home);
+    padding-top: 0.15rem; font-variant-numeric: tabular-nums; }
+  .step h3 { font-size: 1.3rem; }
+  .step p { color: var(--steel); margin-top: 0.45rem; max-width: 60ch; }
+  .step .meta { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--steel-d); margin-top: 0.6rem; }
+  @media (max-width: 620px) { .step { grid-template-columns: 1fr; gap: 0.5rem; } .step .no { padding-top: 0; } }
+
+  /* ---- Honest-limits callout ---- */
+  .level { text-align: center; padding-block: clamp(4rem, 9vw, 7rem); }
+  .level .wrap { max-width: 56ch; }
+  .level h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); }
+  .level p { color: var(--steel); margin-top: 1.2rem; font-size: 1.12rem; }
+  .level .underline { color: var(--chalk); border-bottom: 2px solid var(--grass); padding-bottom: 1px; }
+
+  /* ---- Closer ---- */
+  .closer { text-align: center; padding-block: clamp(5rem, 12vh, 9rem); position: relative; overflow: hidden; }
+  .closer::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+    background: radial-gradient(60% 80% at 50% 120%, rgba(59,130,246,0.18), transparent 70%); }
+  .closer .wrap { position: relative; z-index: 1; }
+  .closer h2 { font-size: clamp(2rem, 5.4vw, 3.6rem); max-width: 16ch; margin-inline: auto; }
+  .closer p { color: var(--steel); margin: 1.2rem auto 0; max-width: 46ch; font-size: 1.1rem; }
+  .closer .hero-cta { justify-content: center; margin-top: 2.2rem; }
+
+  /* ---- Footer ---- */
+  footer { border-top: 1px solid var(--hairline); padding-block: 2.5rem 3rem; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 1.5rem 2.5rem; align-items: center; }
+  footer .brand { margin-right: auto; }
+  footer .disc { color: var(--steel-d); font-size: 0.85rem; max-width: 54ch; }
+
+  /* ============================================================= MOTION REVEAL */
+  .reveal { opacity: 0; transform: translateY(22px); transition: opacity 700ms ease, transform 700ms cubic-bezier(0.16,1,0.3,1); }
+  .reveal.in { opacity: 1; transform: none; }
+  .reveal.d1 { transition-delay: 80ms; } .reveal.d2 { transition-delay: 160ms; } .reveal.d3 { transition-delay: 240ms; }
+
+  @media (max-width: 480px) {
+    .hero-cta { flex-direction: column; align-items: stretch; }
+    .hero-cta .btn { width: 100%; justify-content: center; }
+    .closer .hero-cta { align-items: stretch; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto; }
+    .reveal { opacity: 1; transform: none; }
+    .rail > span, .prow .bar { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============================================================ NAV -->
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Floodlit Duel home">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="9"/>
+        <path d="M12 7.5l3.8 2.8-1.5 4.5h-4.6l-1.5-4.5L12 7.5z"/>
+        <path d="M12 3v4.5M19.6 9.9l-4.3 3.1M16.7 17.3H7.3M4.4 9.9l4.3 3.1"/>
+      </svg>
+      <b>Floodlit&nbsp;Duel</b>
+    </a>
+    <div class="nav-links">
+      <a href="index.html#read">The read</a>
+      <a href="index.html#model">The model</a>
+      <a href="index.html#title">Title race</a>
+      <a href="http://localhost:8501" class="btn btn-primary">Run a forecast</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ============================================================ HERO -->
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-copy">
+      <div class="hero-eyebrow reveal">
+        <span class="dot" aria-hidden="true"></span>
+        <span class="tag">Lineup-aware forecast</span>
+      </div>
+      <h1 class="reveal d1">The eleven on the pitch move the <span class="accent">duel</span>.</h1>
+      <p class="hero-sub reveal d2">
+        Team strength sets the base split. The model then reads both starting elevens
+        and nudges the call, naming who moved it.
+      </p>
+      <div class="hero-cta reveal d2">
+        <a href="http://localhost:8501" class="btn btn-primary">Run a forecast</a>
+        <a href="#players" class="btn btn-ghost">See the player read</a>
+      </div>
+    </div>
+
+    <!-- comparison plate: base rail vs lineup rail -->
+    <div class="plate reveal d3" id="plate" aria-label="Base forecast versus lineup-adjusted forecast">
+      <div class="plate-top">
+        <span class="who">Brazil <span class="vs">vs</span> Japan</span>
+        <span class="tag">Last 32</span>
+      </div>
+
+      <div class="railrow base">
+        <div class="lab">
+          <span class="name">Base, team strength</span>
+          <span class="split"><span class="h" data-count="47">0</span><span class="sep">·</span><span data-count="27">0</span><span class="sep">·</span><span class="a" data-count="26">0</span></span>
+        </div>
+        <div class="rail" data-rail>
+          <span class="h" data-w="47"></span><span class="d" data-w="27"></span><span class="a" data-w="26"></span>
+        </div>
+      </div>
+
+      <div class="railrow live">
+        <div class="lab">
+          <span class="name">With the announced eleven</span>
+          <span class="split"><span class="h" data-count="49">0</span><span class="sep">·</span><span data-count="26">0</span><span class="sep">·</span><span class="a" data-count="25">0</span></span>
+        </div>
+        <div class="rail" data-rail>
+          <span class="h" data-w="49"></span><span class="d" data-w="26"></span><span class="a" data-w="25"></span>
+        </div>
+      </div>
+
+      <div class="delta">
+        <span class="pill">Brazil win <b>+2 pp</b></span>
+        <span>from this XI, against a neutral lineup</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="railstrip" aria-hidden="true"><span class="h"></span><span class="d"></span><span class="a"></span></div>
+
+<!-- ============================================================ PLAYER READ -->
+<section class="panel sec" id="players">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>Each starter, scored against the bench.</h2>
+      <p>Drop a player back to a generic replacement and the forecast moves a little. That move,
+        per player, is their contribution to the side's win probability in this match.</p>
+    </div>
+
+    <div class="elevens">
+      <div class="reveal">
+        <div class="xi-head">
+          <span class="team home">Brazil</span>
+          <span class="form">4-3-3 · home XI</span>
+        </div>
+        <div id="xi-home"></div>
+        <p class="xi-foot">Contribution to Brazil win, percentage points</p>
+      </div>
+      <div class="reveal d1">
+        <div class="xi-head">
+          <span class="team away">Japan</span>
+          <span class="form">4-2-3-1 · away XI</span>
+        </div>
+        <div id="xi-away"></div>
+        <p class="xi-foot">Contribution to Japan win, percentage points</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ PIPELINE -->
+<section class="sec" id="how" style="background:var(--ink-floor)">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>How it reads the XI.</h2>
+      <p>Four stages turn two team sheets into one adjusted split. The eleven only move the call
+        where they carry signal the rating does not already hold.</p>
+    </div>
+    <div class="pipe">
+      <div class="step reveal">
+        <span class="no">01</span>
+        <div>
+          <h3>Resolve the eleven</h3>
+          <p>Each announced name is matched to a player the model has seen, by full name or surname.
+            An unknown debutant maps to a neutral slot and changes nothing.</p>
+          <span class="meta">Name match · player ids</span>
+        </div>
+      </div>
+      <div class="step reveal">
+        <span class="no">02</span>
+        <div>
+          <h3>Anchor on the rating</h3>
+          <p>The calibrated team-strength prior sets the base home, draw and away split before any
+            player is considered. This is the floor the lineup adjusts from.</p>
+          <span class="meta">Elo prior · base split</span>
+        </div>
+      </div>
+      <div class="step reveal">
+        <span class="no">03</span>
+        <div>
+          <h3>Add the player residual</h3>
+          <p>A small, regularised network pools each eleven into a single read and returns a nudge
+            to the split. Kept deliberately gentle so it cannot drown the rating in noise.</p>
+          <span class="meta">Player embeddings · residual</span>
+        </div>
+      </div>
+      <div class="step reveal">
+        <span class="no">04</span>
+        <div>
+          <h3>Settle the rail</h3>
+          <p>The adjusted split is recalibrated, then each starter is scored by how far the call
+            falls when they leave the side. That is the per-player read above.</p>
+          <span class="meta">Calibration · leave-one-out</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ HONEST LEVEL -->
+<section class="level panel">
+  <div class="wrap reveal">
+    <h2>A nudge, and an honest one.</h2>
+    <p>On the international games that carry team sheets, lineups move the call by
+      <span class="underline">a point or two, not a landslide</span>. When the model has not seen
+      the players, it stands on the rating rather than inventing an edge. The page says which it did.</p>
+  </div>
+</section>
+
+<!-- ============================================================ CLOSER -->
+<section class="closer panel">
+  <div class="wrap">
+    <h2 class="reveal">Name the eleven. Watch the rail shift.</h2>
+    <p class="reveal d1">Open the predictor, set a fixture and its starting elevens, and read the
+      adjusted split with every player's contribution attached.</p>
+    <div class="hero-cta reveal d2">
+      <a href="http://localhost:8501" class="btn btn-primary">Run a forecast</a>
+      <a href="index.html#model" class="btn btn-ghost">Back to the model</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ FOOTER -->
+<footer class="panel">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Floodlit Duel">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="9"/>
+        <path d="M12 7.5l3.8 2.8-1.5 4.5h-4.6l-1.5-4.5L12 7.5z"/>
+        <path d="M12 3v4.5M19.6 9.9l-4.3 3.1M16.7 17.3H7.3M4.4 9.9l4.3 3.1"/>
+      </svg>
+      <b>Floodlit&nbsp;Duel</b>
+    </a>
+    <p class="disc">Player contributions are illustrative model output. Lineup signal is small and the
+      model says when it is leaning on team strength instead. Forecasts are estimates, not betting advice.</p>
+  </div>
+</footer>
+
+<script>
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ---- player reads (illustrative; scale = pp contribution to own win) ------
+  // Magnitudes are deliberately small: this is the honest size of the lineup signal.
+  const HOME = [
+    ['Vinicius Junior', 1.3], ['Rodrygo', 0.9], ['Casemiro', 0.7],
+    ['Marquinhos', 0.5], ['Alisson', 0.4], ['Endrick', -0.2],
+  ];
+  const AWAY = [
+    ['Mitoma', 1.1], ['Kubo', 0.8], ['Endo', 0.5], ['Kamada', 0.4], ['Ueda', 0.2],
+  ];
+  const MAXV = 1.3; // shared scale so the two elevens are comparable
+
+  function renderXI(elId, rows, side) {
+    const host = document.getElementById(elId);
+    if (!host) return;
+    host.innerHTML = rows.map(([name, v]) => {
+      const w = Math.max(6, Math.round(Math.abs(v) / MAXV * 100));
+      const sign = v >= 0 ? '+' : '−';            // unicode minus, not a hyphen-as-dash
+      const dim = v < 0 ? ' dim' : '';
+      return `<div class="prow ${side}">
+        <span class="pl">${name}</span>
+        <span class="val">${sign}${Math.abs(v).toFixed(1)}</span>
+        <span class="bar${dim}" data-w="${w}"></span>
+      </div>`;
+    }).join('');
+  }
+  renderXI('xi-home', HOME, 'home');
+  renderXI('xi-away', AWAY, 'away');
+
+  // ---- count-up for any [data-count] ----------------------------------------
+  function countUp(el) {
+    const target = +el.dataset.count;
+    if (reduce) { el.textContent = target; return; }
+    const dur = 1100, t0 = performance.now();
+    const ease = t => 1 - Math.pow(1 - t, 3);
+    (function tick(now) {
+      const p = Math.min((now - t0) / dur, 1);
+      el.textContent = Math.round(ease(p) * target);
+      if (p < 1) requestAnimationFrame(tick);
+    })(performance.now());
+  }
+
+  // ---- fill the rails and player bars when a block reveals ------------------
+  function fill(scope) {
+    scope.querySelectorAll('[data-w]').forEach(s => { s.style.width = s.dataset.w + '%'; });
+    scope.querySelectorAll('[data-count]').forEach(countUp);
+  }
+
+  // ---- scroll reveal; fill the bars of each block as it enters --------------
+  const io = new IntersectionObserver((entries, obs) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); fill(e.target); obs.unobserve(e.target); }
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // hero ignites on load (plate is above the fold, so do not wait for scroll)
+  window.addEventListener('load', () => {
+    document.querySelectorAll('.hero .reveal').forEach(el => el.classList.add('in'));
+    setTimeout(() => fill(document.getElementById('plate')), reduce ? 0 : 450);
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+{
+  "teams": [
+    {
+      "team": "Argentina",
+      "pct": 21.7
+    },
+    {
+      "team": "Spain",
+      "pct": 16.2
+    },
+    {
+      "team": "England",
+      "pct": 10.0
+    },
+    {
+      "team": "Brazil",
+      "pct": 9.1
+    },
+    {
+      "team": "France",
+      "pct": 7.6
+    },
+    {
+      "team": "Portugal",
+      "pct": 6.3
+    },
+    {
+      "team": "Colombia",
+      "pct": 4.8
+    }
+  ],
+  "sims": 10000,
+  "is_real": true
+}

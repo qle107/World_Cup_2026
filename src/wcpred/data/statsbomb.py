@@ -40,6 +40,22 @@ COMPETITIONS: list[tuple[int, int, str]] = [
     (223, 282, "Copa America 2024"),
 ]
 
+# Club competitions in the open data that are dense with current internationals
+# (Mbappe/PSG, Messi & co. via La Liga, Champions League fixtures). Pulling these
+# gives the player embeddings far more appearances to learn from than the few
+# hundred international matches alone -- the "club pretraining" the lineup model
+# needs to move off the Elo prior. NOT in the default set: each La Liga season is
+# ~380 matches of lineup fetches, so opt in explicitly (build_lineups_table(..,
+# include_clubs=True) or `python -m wcpred.data.statsbomb --clubs`).
+CLUB_COMPETITIONS: list[tuple[int, int, str]] = [
+    (7, 235, "Ligue 1 2022/2023"),       # Mbappe + PSG internationals
+    (7, 108, "Ligue 1 2021/2022"),       # Messi, Neymar, Mbappe at PSG
+    (9, 281, "1. Bundesliga 2023/2024"),  # Kane, Musiala, Bundesliga internationals
+    (11, 90, "La Liga 2020/2021"),       # Messi's last Barca season + La Liga core
+    (11, 42, "La Liga 2019/2020"),
+    (16, 4, "Champions League 2018/2019"),
+]
+
 
 def _get_json(url: str, cache: Path) -> object:
     """Fetch JSON with a simple on-disk cache (the open data is immutable)."""
@@ -72,8 +88,15 @@ def _outcome(home_goals: int, away_goals: int) -> int:
     return 2
 
 
-def build_lineups_table(cfg: dict, cache_dir: str | Path | None = None) -> pd.DataFrame:
-    """Build (and cache) the per-match starting-XI table across COMPETITIONS."""
+def build_lineups_table(cfg: dict, cache_dir: str | Path | None = None,
+                        include_clubs: bool = False) -> pd.DataFrame:
+    """Build (and cache) the per-match starting-XI table.
+
+    By default covers the international COMPETITIONS only. With ``include_clubs=True``
+    the CLUB_COMPETITIONS are appended too, giving the player embeddings many more
+    appearances to learn from (club pretraining). That is a large download on the
+    first run (a few thousand lineup files), all cached on disk afterwards.
+    """
     cache_root = Path(cache_dir) if cache_dir else resolve_path(cfg, "data/statsbomb_cache")
     out_path = resolve_path(cfg, cfg["data"]["processed_dir"]) / "lineups.csv"
     players_path = resolve_path(cfg, cfg["data"]["processed_dir"]) / "players.csv"
@@ -81,7 +104,8 @@ def build_lineups_table(cfg: dict, cache_dir: str | Path | None = None) -> pd.Da
     rows: list[dict] = []
     players: dict[int, str] = {}
 
-    for comp_id, season_id, label in COMPETITIONS:
+    competitions = COMPETITIONS + (CLUB_COMPETITIONS if include_clubs else [])
+    for comp_id, season_id, label in competitions:
         matches = _get_json(
             f"{_BASE}/matches/{comp_id}/{season_id}.json",
             cache_root / "matches" / f"{comp_id}_{season_id}.json",
@@ -128,8 +152,13 @@ def build_lineups_table(cfg: dict, cache_dir: str | Path | None = None) -> pd.Da
 
 
 if __name__ == "__main__":
+    import sys
+
     from ..config import load_config
-    frame = build_lineups_table(load_config())
+    include_clubs = "--clubs" in sys.argv
+    if include_clubs:
+        print("Including club competitions (large first-time download; cached afterwards)...")
+    frame = build_lineups_table(load_config(), include_clubs=include_clubs)
     print(f"Wrote {len(frame)} matches with full starting XIs.")
     print(f"  Competitions: {frame['competition'].nunique()}, "
           f"date range {frame['date'].min()} to {frame['date'].max()}")

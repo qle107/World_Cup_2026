@@ -1,7 +1,7 @@
 # Convenience targets. On Windows without `make`, run the python commands directly
 # (see README.md "Quickstart").
 
-.PHONY: install run data train backtest simulate dashboard test clean
+.PHONY: install run data train backtest simulate dashboard landing test clean
 
 install:
 	pip install -e .
@@ -23,6 +23,9 @@ simulate:
 
 dashboard:
 	streamlit run app/dashboard.py
+
+landing:  # refresh the landing data assets: fixture.json + title.json
+	python scripts/build_landing_fixture.py
 
 test:
 	pytest

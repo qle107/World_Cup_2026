@@ -86,6 +86,32 @@ def format_kickoff(value) -> str:
         return str(value)
 
 
+@st.cache_data(show_spinner=False, ttl=300)
+def current_match() -> dict | None:
+    """The match to feature by default: a live game if one is on, otherwise the
+    soonest upcoming fixture. Best-effort - a feed error just yields None, so the
+    Match prediction page falls back to its static default teams."""
+    try:
+        live = get_current_matches(CFG)
+        if len(live):
+            r = live.iloc[0]
+            return {"home": str(r["home_team"]), "away": str(r["away_team"]),
+                    "neutral": bool(r.get("neutral", True))}
+    except Exception:
+        pass
+    try:
+        fx = get_upcoming_fixtures(CFG)
+        if len(fx):
+            if "date" in fx.columns and fx["date"].notna().any():
+                fx = fx.sort_values("date")
+            r = fx.iloc[0]
+            return {"home": str(r["home_team"]), "away": str(r["away_team"]),
+                    "neutral": bool(r.get("neutral", True))}
+    except Exception:
+        pass
+    return None
+
+
 def wdl_bar(pred: dict) -> go.Figure:
     """Grouped comparison of the three models across the three outcomes."""
     labels = [pred["home_team"], "Draw", pred["away_team"]]
@@ -123,10 +149,24 @@ def score_heatmap(matrix: list, max_show: int = 6) -> go.Figure:
 if page == "Match prediction":
     theme.masthead("World Cup 2026 Predictor", "Calibrated forecasts with ranked reasons")
     theme.eyebrow("Match prediction")
+
+    # Default the two teams to the current match - live now, else the next fixture -
+    # so the page opens on the game that is actually on, not a fixed example.
+    cur = current_match()
+    home_default = cur["home"] if cur and cur["home"] in teams else "Brazil"
+    away_default = cur["away"] if cur and cur["away"] in teams else "Germany"
+
+    def _team_index(name: str, fallback: int) -> int:
+        return teams.index(name) if name in teams else fallback
+
+    if cur and (cur["home"] in teams or cur["away"] in teams):
+        st.caption(f"Defaulted to the current match: {cur['home']} vs {cur['away']}. "
+                   "Change the teams below to forecast any other fixture.")
+
     col1, col2, col3 = st.columns([3, 3, 2])
-    home = col1.selectbox("Home / first team", teams, index=teams.index("Brazil") if "Brazil" in teams else 0)
-    away = col2.selectbox("Away / second team", teams, index=teams.index("Germany") if "Germany" in teams else 1)
-    neutral = not col3.checkbox("Home advantage", value=False)
+    home = col1.selectbox("Home / first team", teams, index=_team_index(home_default, 0))
+    away = col2.selectbox("Away / second team", teams, index=_team_index(away_default, 1))
+    neutral = not col3.checkbox("Home advantage", value=bool(cur and not cur["neutral"]))
 
     if home == away:
         st.warning("Pick two different teams.")

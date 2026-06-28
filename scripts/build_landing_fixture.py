@@ -1,9 +1,11 @@
-"""Generate landing/fixture.json: the most upcoming World Cup 2026 match and its
-forecast, for the marketing landing page hero.
+"""Refresh the landing-page data assets: landing/fixture.json (the most upcoming
+World Cup 2026 match and its forecast, for the hero) and, as a final step,
+landing/title.json (championship odds, via build_landing_title.py).
 
-The landing page (landing/index.html) fetches this file on load and renders the
-real next fixture. If the file is absent or the fetch fails, the page falls back
-to its baked-in values, so it always renders standalone.
+This is the landing refresh routine: point a scheduler at this one script and both
+assets stay current. The landing page (landing/index.html) fetches each file on
+load and renders the real data; if a file is absent or the fetch fails, the page
+falls back to its baked-in values, so it always renders standalone.
 
 "Most upcoming" needs kickoff times, which only the live football-data feed
 carries. With a free football-data.org key set (FOOTBALL_DATA_API_KEY in .env),
@@ -17,6 +19,8 @@ from __future__ import annotations
 
 import json
 import pathlib
+import re
+import subprocess
 import sys
 from datetime import datetime
 
@@ -30,7 +34,27 @@ from wcpred.data.fixtures import get_upcoming_fixtures
 from wcpred.pipeline import load_service
 
 OUT = _ROOT / "landing" / "fixture.json"
+PAGE = _ROOT / "landing" / "index.html"
 LOG = _ROOT / "outputs" / "refresh_fixture.log"
+
+# The inline fixture block in index.html, kept in sync so the rail shows the real
+# match even when the page is opened from file:// (where fetch() is blocked).
+_INLINE_RE = re.compile(
+    r'(<script type="application/json" id="fixture-data">)(.*?)(</script>)',
+    re.DOTALL,
+)
+
+
+def _bake_into_page(payload: dict) -> bool:
+    """Replace the inline fixture-data block in index.html. Returns True if updated."""
+    if not PAGE.exists():
+        return False
+    html = PAGE.read_text(encoding="utf-8")
+    block = "\n" + json.dumps(payload, indent=2) + "\n"
+    new_html, n = _INLINE_RE.subn(lambda m: m.group(1) + block + m.group(3), html)
+    if n:
+        PAGE.write_text(new_html, encoding="utf-8")
+    return bool(n)
 
 
 def _log(msg: str, *, reset: bool = False) -> None:
@@ -85,12 +109,29 @@ def main() -> int:
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+    baked = _bake_into_page(payload)
     when = kickoff or "time TBD (group draw, no live feed)"
+    if not baked:
+        _log("note: inline fixture-data block not found in landing/index.html; "
+             "page will rely on fetch() only")
     _log(f"wrote {OUT.relative_to(_ROOT)} :: {payload['home']} vs {payload['away']} "
          f"[{payload['stage'] or 'stage TBD'}]  "
          f"{payload['prob']['home']}/{payload['prob']['draw']}/{payload['prob']['away']} "
          f"conf {payload['confidence']}  kickoff {when}")
     return 0
+
+
+def _refresh_title() -> None:
+    """Also rebuild the title-race asset (landing/title.json). Best effort and
+    fully isolated: the title sim has its own logging and error capture, and a
+    failure here never affects the fixture refresh result above."""
+    try:
+        subprocess.run(
+            [sys.executable, str(_ROOT / "scripts" / "build_landing_title.py")],
+            check=False,
+        )
+    except Exception as exc:
+        _log("note: title refresh could not be launched: " + repr(exc))
 
 
 if __name__ == "__main__":
@@ -101,4 +142,5 @@ if __name__ == "__main__":
         _log("ERROR: " + repr(exc))
         _log(traceback.format_exc())
         code = 2
+    _refresh_title()  # the landing refresh now produces both fixture.json and title.json
     raise SystemExit(code)
